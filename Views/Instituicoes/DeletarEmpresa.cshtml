@@ -1,0 +1,32 @@
+﻿@model NDD.Models.Empresa
+
+<div class="container mt-4">
+    <div class="card shadow">
+        <div class="card-header bg-warning text-black">
+            <h4>Deletar Empresa</h4>
+        </div>
+        <div class="card-body">
+            <form asp-action="DeletarEmpresa" method="post">
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="RazaoSocial"></label>
+                        <input asp-for="RazaoSocial" class="form-control" />
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="CNPJ"></label>
+                        <input asp-for="CNPJ" class="form-control" />
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="ISS"></label>
+                        <input asp-for="ISS" class="form-control" />
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label asp-for="RamoAtuacao"></label>
+                        <input asp-for="RamoAtuacao" class="form-control" />
+                    </div>
+                </div>
+                <button type="submit" class="btn btn-warning">Deletar Empresa</button>
+            </form>
+        </div>
+    </div>
+</div>

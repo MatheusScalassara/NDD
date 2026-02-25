@@ -1,0 +1,27 @@
+﻿@model (IEnumerable<NDD.Models.Empresa> Empresas, IEnumerable<NDD.Models.TerceiroSetor> terceiroSetores)
+
+<h1>Lista de Empresas</h1>
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Razão Social</th>
+            <th>CNPJ</th>
+            <th>Ramo de Atuação</th>
+            <th>Ações</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var empresa in Model.Empresas)
+        {
+            <tr>
+                <td>@empresa.RazaoSocial</td>
+                <td>@empresa.CNPJ</td>
+                <td>@empresa.RamoAtuacao</td>
+                <td>
+                    <a asp-action="EditarEmpresa" asp-route-id="@empresa.Id" class="btn btn-sm btn-warning">Editar</a>
+                    <a asp-action="DeleteEmpresa" asp-route-id="@empresa.Id" class="btn btn-sm btn-danger">Deletar</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

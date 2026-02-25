@@ -1,0 +1,26 @@
+﻿@model IEnumerable<NDD.Models.Documentos>
+
+<h1>Documentos</h1>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Nome do Documento</th>
+            <th>Data de Criação</th>
+            <th>Ações</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var documento in Model)
+        {
+            <tr>
+                <td>@documento.NomeDoArquivo</td>
+                <td>@documento.DataCriacao.ToString("dd/MM/yyyy")</td>
+                <td>
+                    <a asp-action="EditarDocumento" asp-route-id="@documento.Id" class="btn btn-sm btn-warning">Editar</a>
+                    <a asp-action="DeleteDocumento" asp-route-id="@documento.Id" class="btn btn-sm btn-danger">Deletar</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

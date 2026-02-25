@@ -1,0 +1,58 @@
+﻿@model (IEnumerable<NDD.Models.Cliente> Clientes, IEnumerable<NDD.Models.Gestor> Gestores)
+
+<h1>Lista de Clientes</h1>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Nome</th>
+            <th>Email</th>
+            <th>Plano de Pagamento</th>
+            <th>Ações</th>
+        </tr>
+
+    </thead>
+    <tbody>
+        @foreach (var cliente in Model.Clientes)
+        {
+            <tr>
+                <td>@cliente.Nome</td>
+                <td>@cliente.Email</td>
+                <td>@cliente.PlanoPagamento</td>
+                <td>
+                    <a asp-action="EditarCliente" asp-route-id="@cliente.Id" class="btn btn-sm btn-warning">Editar</a>
+                </td>
+                <td>
+                    <a asp-action="DeleteCliente" asp-route-id="@cliente.Id" class="btn btn-sm btn-danger">Deletar</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+<h1>Lista de Gestores</h1>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Nome</th>
+            <th>Email</th>
+            <th>Cargo</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var gestor in Model.Gestores)
+        {
+            <tr>
+                <td>@gestor.Nome</td>
+                <td>@gestor.Email</td>
+                <td>@gestor.Cargo</td>
+                <td>
+                    <a asp-action="EditarGestor" asp-route-id="@gestor.Id" class="btn btn-sm btn-warning">Editar</a>
+                </td>
+                <td>
+                    <a asp-action="DeleteGestor" asp-route-id="@gestor.Id" class="btn btn-sm btn-danger">Deletar</a>
+            </tr>
+        }
+    </tbody>
+</table>
